@@ -1,0 +1,118 @@
+# Copyright (C) 2024 WPBookster
+# This file is distributed under the same license as the Bookster Discounts and Fees plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookster Discounts and Fees 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster-discounts-fees\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-10-29T04:34:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: bookster-discounts-fees\n"
+
+#. Plugin Name of the plugin
+#: bookster-discounts-fees.php
+msgid "Bookster Discounts and Fees"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: bookster-discounts-fees.php
+msgid "https://wpbookster.com/"
+msgstr ""
+
+#. Description of the plugin
+#: bookster-discounts-fees.php
+msgid "Official Bookster Discounts and Fees addon - Add discount and fees to your Bookings."
+msgstr ""
+
+#. Author of the plugin
+#: bookster-discounts-fees.php
+msgid "WPBookster"
+msgstr ""
+
+#. Author URI of the plugin
+#: bookster-discounts-fees.php
+msgid "https://wpbookster.com/about"
+msgstr ""
+
+#: bookster-discounts-fees.php:75
+msgid "\"Bookster - Discounts and Fees\" requires Bookster plugin installed and activated."
+msgstr ""
+
+#. translators: %1$s - Bookster Discounts and Fees Version. %2$s - Minimum Supporting Bookster Version
+#: bookster-discounts-fees.php:90
+msgid "\"Bookster - Discounts and Fees %1$s\" requires Bookster version %2$s. Please update Bookster plugin!"
+msgstr ""
+
+#. translators: %s - Bookster Version
+#: bookster-discounts-fees.php:113
+msgid "\"Bookster %s\" requires new addon version. Please update Bookster Discounts and Fees!"
+msgstr ""
+
+#: src/Engine/DiscountsFeesLogic.php:73
+msgid "Sorry. Invalid datetime format!"
+msgstr ""
+
+#: src/Engine/DiscountsFeesSettings.php:41
+msgid "Settings"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Fee"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "This %s is always used"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "If you want to decide when this %s will be used, please"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "add a condition"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "This %s will be used when the below conditions are All satisfied"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add condition"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Cancel"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Delete"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discounts and Fees Settings"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add new discount"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add new fee"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Save Changes"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discounts"
+msgstr ""
