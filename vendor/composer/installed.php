@@ -3,7 +3,7 @@
         'name' => 'bookster/addon-discounts-fees',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => 'c310e1424f26aa7d127decc1e9e36ff0eb4dcc3b',
+        'reference' => '5b82c01500f2e3ec05a0806ec18d87fcf4034737',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'bookster/addon-discounts-fees' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'c310e1424f26aa7d127decc1e9e36ff0eb4dcc3b',
+            'reference' => '5b82c01500f2e3ec05a0806ec18d87fcf4034737',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

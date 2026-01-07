@@ -11,21 +11,19 @@
  * Plugin URI:          https://wpbookster.com/
  * Requires Plugins:    bookster
  * Description:         Official Bookster Discounts and Fees addon - Add discount and fees to your Bookings.
- * Version:             1.0.0
+ * Version:             2.1.0
  * Requires at least:   5.2
  * Requires PHP:        7.2
  * Author:              WPBookster
  * Author URI:          https://wpbookster.com/about
  * Text Domain:         bookster-discounts-fees
- * License: GPLv3 or later
- * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'We\'re sorry, but you can not directly access this file.' );
 }
 
-define( 'BOOKSTER_DISCOUNTS_FEES_VERSION', '2.0.0' );
+define( 'BOOKSTER_DISCOUNTS_FEES_VERSION', '2.1.0' );
 
 define( 'BOOKSTER_DISCOUNTS_FEES_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH', plugin_dir_path( BOOKSTER_DISCOUNTS_FEES_PLUGIN_FILE ) );
@@ -65,7 +63,7 @@ if ( ! wp_installing() ) {
         function () {
             /** Require Dependencies: (min.any < ver < max.any) => OK */
             $max_bookster_version = '3.0';
-            $min_bookster_version = '2.0';
+            $min_bookster_version = '2.1';
 
             if ( ! defined( 'BOOKSTER_VERSION' ) ) {
                 add_action(

@@ -38,10 +38,10 @@ class Enqueue {
 
         $deps = [ ScriptName::LIB_CORE, ScriptName::LIB_ICONS, ScriptName::LIB_COMPONENTS, ScriptName::LIB_BOOKING, 'react', 'react-dom', 'wp-hooks', 'wp-i18n' ];
 
-        wp_register_script( self::FRONTEND_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/frontend.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION, false );
+        wp_register_script( self::FRONTEND_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/frontend.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION, true );
         wp_set_script_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
 
-        wp_register_script( self::ADMIN_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/admin.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION, false );
+        wp_register_script( self::ADMIN_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/admin.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION, true );
         wp_set_script_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
     }
 

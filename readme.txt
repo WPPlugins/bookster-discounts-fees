@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: additional fee, discounts, commerce, service, conditional fee
 Requires at least: 5.2
-Tested up to: 6.6
-Stable tag: 1.0.0
+Tested up to: 6.8
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -53,6 +53,10 @@ You can create a new thread and we'll come back shortly for a quick fix. Otherwi
 1. 
 
 == Changelog ==
+
+= Feb 21, 2025 - Version 2.1.0 =
+- Improved: Compatible with Bookster version 2.1.0
+- Improved: UI/UX
 
 = Nov 17, 2024 - Version 1.0.0 =
 - Initial release
