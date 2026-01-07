@@ -3,19 +3,14 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: additional fee, discounts, commerce, service, conditional fee
 Requires at least: 5.2
-Tested up to: 6.8
-Stable tag: 2.1.0
+Tested up to: 6.9
+Stable tag: 2.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
 This **Bookster Discounts and Fees Addon** integrates custom pricing into your Bookster checkout experience. You can create multiple rules to **discount or markup your service prices**. 
-
-**NEW!!**
-🥳 **Flexible Discount Types**: You can choose between percentage-based or fixed-amount discounts and fees.
-
-NOTE: **[Bookster 2.0 or later](https://wordpress.org/plugins/bookster/)** is required to use this plugin.
 
 == Features ==
 
@@ -34,14 +29,28 @@ Merchants can create pricing rules to charge extra amounts or give discounts on 
 - **After-Hours Fees**: Implement fees for services rendered outside of regular business hours (e.g., appointments after 5 PM at dental clinic). 
 - **Rush Fees**: Charge additional fees for urgent or expedited services (e.g., express photo editing services).
 
-== Installation ==
-Manual installation is easy and takes less than one minute.
+## Installation
 
-1. Search for "Bookster Discounts and Fees" and install this plugin.
-2. Activate the plugin through the ‘Plugins‘ menu in WordPress.
-3. Go to the **Bookster** > **Addons** menu to set up your discounts and fees.
+### Requirements Check
 
-You’re done. Enjoy!
+Before installing, verify you have:
+
+* ✅ Bookster free plugin version 2.2.0 or higher (check **Plugins → Installed Plugins**)
+* ✅ WordPress 5.0 or higher
+
+### Step 1: Install the Addon
+
+**Quick Install:**
+1. Go to **Plugins → Add New**
+2. Search for "Bookster Discounts and Fees"
+3. Click **Install Now** next to Bookster Discounts and Fees plugin
+4. Click **Activate** when installation completes
+
+**Upload ZIP:**
+1. Go to **Plugins → Add New**
+2. Click **Upload Plugin**
+3. Choose the ZIP file and click **Install Now**
+4. Click **Activate Plugin**
 
 == Frequently Asked Questions ==
 
@@ -53,6 +62,10 @@ You can create a new thread and we'll come back shortly for a quick fix. Otherwi
 1. 
 
 == Changelog ==
+
+= Jan 07, 2026 – Version 2.2.0 =
+- New: Integrate with the Booking Template addon
+- Improved: Better Booking Form UI
 
 = Feb 21, 2025 - Version 2.1.0 =
 - Improved: Compatible with Bookster version 2.1.0

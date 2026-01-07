@@ -15,6 +15,7 @@ class Initialize {
         \Bookster_Discounts_Fees\Engine\RestAPI::get_instance();
         \Bookster_Discounts_Fees\Engine\DiscountsFeesSettings::get_instance();
         \Bookster_Discounts_Fees\Engine\DiscountsFeesLogic::get_instance();
+        \Bookster_Discounts_Fees\Engine\ExtendBookingModel::get_instance();
 
         add_filter( 'bookster_addon_infos', [ $this, 'add_activated_addons' ] );
     }

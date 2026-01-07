@@ -28,6 +28,7 @@ class Enqueue {
         }
 
         add_action( 'init', [ $this, 'register_all_scripts' ] );
+        add_filter( 'pre_load_script_translations', [ $this, 'use_mo_file_for_script_translations' ], 10, 4 );
 
         add_filter( 'bookster_scripts_dependencies', [ $this, 'add_discounts_fees_script' ], 10, 1 );
         add_action( 'bookster_after_enqueue_script', [ $this, 'add_discounts_fees_style' ], 10, 0 );
@@ -57,5 +58,45 @@ class Enqueue {
 
     public function add_discounts_fees_style() {
         wp_enqueue_style( self::STYLE_DISCOUNTS_FEES );
+    }
+
+    /**
+     * Bookster Scripts is split into multiple files.
+     * Thus it's not possible to use JSON file for translations.
+     *
+     * @param string $json_translations
+     * @param string $file
+     * @param string $handle
+     * @param string $domain
+     */
+    public function use_mo_file_for_script_translations( $json_translations, $file, $handle, $domain ) {
+        $all_handles = [
+            self::ADMIN_SCRIPT,
+            self::FRONTEND_SCRIPT,
+        ];
+
+        if ( 'bookster-discounts-fees' !== $domain || ! in_array( $handle, $all_handles, true ) ) {
+            return $json_translations;
+        }
+
+        $translations = get_translations_for_domain( 'bookster-discounts-fees' );
+        $messages     = [
+            '' => [
+                'domain' => 'messages',
+            ],
+        ];
+        $entries      = $translations->entries;
+        foreach ( $entries as $key => $entry ) {
+            $messages[ $entry->singular ] = $entry->translations;
+        }
+
+        return wp_json_encode(
+            [
+                'domain'      => 'messages',
+                'locale_data' => [
+                    'messages' => $messages,
+                ],
+            ]
+        );
     }
 }
