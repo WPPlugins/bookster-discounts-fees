@@ -4,7 +4,7 @@ Donate link: https://wpbookster.com/
 Tags: additional fee, discounts, commerce, service, conditional fee
 Requires at least: 5.2
 Tested up to: 6.9
-Stable tag: 2.2.0
+Stable tag: 3.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,6 +62,10 @@ You can create a new thread and we'll come back shortly for a quick fix. Otherwi
 1. 
 
 == Changelog ==
+
+= Mar 9, 2026 - Version 3.0.0 =
+- Improved: Integrate with Bookster v3 Addon Page
+- Improved: Update several libraries
 
 = Jan 07, 2026 – Version 2.2.0 =
 - New: Integrate with the Booking Template addon
