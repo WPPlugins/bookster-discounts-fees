@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-09T07:22:50+00:00\n"
+"POT-Creation-Date: 2026-03-24T04:46:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: bookster-discounts-fees\n"
@@ -39,17 +39,17 @@ msgstr ""
 msgid "https://wpbookster.com/about"
 msgstr ""
 
-#: bookster-discounts-fees.php:75
+#: bookster-discounts-fees.php:74
 msgid "\"Bookster - Discounts and Fees\" requires Bookster plugin installed and activated."
 msgstr ""
 
 #. translators: %1$s - Bookster Discounts and Fees Version. %2$s - Minimum Supporting Bookster Version
-#: bookster-discounts-fees.php:90
+#: bookster-discounts-fees.php:89
 msgid "\"Bookster - Discounts and Fees %1$s\" requires Bookster version %2$s. Please update Bookster plugin!"
 msgstr ""
 
 #. translators: %s - Bookster Version
-#: bookster-discounts-fees.php:113
+#: bookster-discounts-fees.php:112
 msgid "\"Bookster %s\" requires new addon version. Please update Bookster Discounts and Fees!"
 msgstr ""
 

@@ -3,14 +3,16 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: additional fee, discounts, commerce, service, conditional fee
 Requires at least: 5.2
-Tested up to: 6.9
-Stable tag: 3.0.0
+Tested up to: 7.1
+Stable tag: 3.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-This **Bookster Discounts and Fees Addon** integrates custom pricing into your Bookster checkout experience. You can create multiple rules to **discount or markup your service prices**. 
+This **Bookster Discounts and Fees Addon** integrates custom pricing into your Bookster checkout experience. You can create multiple rules to **discount** or **markup** your service prices. 
+
+Need other features? [Explore our All Access plan here ↗](https://wpbookster.com/downloads/all-access/)
 
 == Features ==
 
@@ -54,14 +56,64 @@ Before installing, verify you have:
 
 == Frequently Asked Questions ==
 
-= How can I get support if I have issues with the Discounts and Fees addon for Bookster? =
-You can create a new thread and we'll come back shortly for a quick fix. Otherwise, feel free to [contact us](https://wpbookster.com/support).
+= What is the Bookster Discounts and Fees plugin? =
+It's an extension for the Bookster plugin that lets you create flexible pricing rules directly within your booking checkout. Instead of fixed service prices, you can offer discounts or apply extra fees based on conditions like date, time, service, agent, location, and customer.
+
+= Do I need anything extra to use this add-on? =
+Yes. The Bookster core plugin must be installed and active first. Once you install and activate the Discounts and Fees Addon, the **Discounts** section will appear inside your Bookster Settings dashboard immediately.
+
+= Where do I manage discounts in Bookster? =
+Go to your Bookster dashboard, then navigate to **Settings** → **Discounts**. From there you can create new discounts, edit existing ones, and filter your list by status: Active, Scheduled, or Expired.
+
+= What discount types are supported? =
+You can create both percentage-based discounts (e.g. 15% off) and fixed amount discounts or fees (e.g. $10 off or +$5 surcharge). The value type is selected per discount when you create or edit it.
+
+= Can I schedule discounts in advance? =
+Yes. Each discount has a **Date Range** field where you set a start and end date, plus a start time and end time. Discounts set for a future date will appear as Scheduled in your list and activate automatically when the time comes.
+
+= Can I repeat a discount on specific days of the week? =
+Yes. The **Repeat Weekdays** option lets you restrict a discount to certain days — useful for recurring promotions like a Monday Happy Hours discount, or a **weekend surcharge**.
+
+= Can customers apply more than one coupon per booking? =
+By default, only one coupon can be applied per booking. If you want to allow stacking, enable the **Multiple Coupons** toggle in the Usage Restrictions tab for that discount. When enabled, customers will see all eligible coupons at checkout and can apply more than one.
+
+= How do customers apply a coupon at checkout? =
+Eligible coupons are shown automatically on the checkout screen under "Pick a coupon." Customers can select one (or more, if multiple coupons are allowed) and the discount is reflected in the booking summary before they confirm.
+
+= Can I temporarily disable a discount without deleting it? =
+Yes. Each discount has an Active toggle in the **Usage Restrictions** tab. Turning it off makes the discount unavailable for appointment bookings while keeping all its settings intact.
+
+= What does the coupon code generator do? =
+When creating a discount, you can either type a custom coupon code or click "Random" to generate one automatically.
+
+= Can I limit which services a discount applies to? =
+Yes. Under **Usage Restrictions**, you can select one or more specific services. Services are grouped by category in the dropdown, making it easy to target the right ones. For example, applying a discount only to "Cat Treatment" or "Puppy First Groom."
+
+= Can I restrict a discount to a specific agent, location, or customer? =
+Yes. **Usage Restrictions** lets you target any combination of agents, locations, and customers. You can leave any of these set to "All" to apply the discount without that restriction.
+
+= Can I limit how many times a coupon can be used? =
+Yes. You can set a Total Coupons Code limit (or leave it Unlimited) and a separate **Usage Limit Per Customer** to control how many times a single customer can apply the same coupon.
+
+= Got other questions or issues? =
+No problem, feel free to [contact us](https://wpbookster.com/support).
 
 
 == Screenshots ==
-1. 
+1. List of all discounts and fees, including active, scheduled and expired ones
+2. Eligible coupons are shown automatically on the checkout screen
+3. Set up discounts for specific appointment dates and periods
+4. Manage discounts and fees easily with filter
+5. Allow customers to apply more than one coupon per booking
+6. Create new discount with conditions and usage restrictions
+7. Set up discounts for specific services and categories
+8. Offer discount to selected customers or clients
+9. Enable coupon eligibility based on locations or agents
 
 == Changelog ==
+
+= Apr 22, 2026 - Version 3.2.0 =
+- Improved: Work with Bookster Core 3.2.0
 
 = Mar 9, 2026 - Version 3.0.0 =
 - Improved: Integrate with Bookster v3 Addon Page
