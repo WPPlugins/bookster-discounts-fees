@@ -1,12 +1,15 @@
 === Bookster Discounts and Fees ===
 Contributors: bookster
 Donate link: https://wpbookster.com/
-Tags: additional fee, discounts, commerce, service, conditional fee
-Requires at least: 5.2
+Tags: dynamic fees, discounts, coupons, commerce, service
+Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 3.2.0
+Requires PHP: 7.4
+Stable tag: 3.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+Integrates custom discounts, coupon into your Bookster checkout experience.
 
 == Description ==
 
@@ -37,8 +40,8 @@ Merchants can create pricing rules to charge extra amounts or give discounts on 
 
 Before installing, verify you have:
 
-* ✅ Bookster free plugin version 2.2.0 or higher (check **Plugins → Installed Plugins**)
-* ✅ WordPress 5.0 or higher
+* ✅ Bookster free plugin version 3.3.0 or higher (check **Plugins → Installed Plugins**)
+* ✅ WordPress 6.2 or higher
 
 ### Step 1: Install the Addon
 
@@ -111,6 +114,10 @@ No problem, feel free to [contact us](https://wpbookster.com/support).
 9. Enable coupon eligibility based on locations or agents
 
 == Changelog ==
+
+= Sep 2, 2026 - Version 3.3.0 =
+- Improved: Work with Bookster Core 3.3.0
+- Improvement: Advanced settings with toggle to publicly list active coupons
 
 = Apr 22, 2026 - Version 3.2.0 =
 - Improved: Work with Bookster Core 3.2.0

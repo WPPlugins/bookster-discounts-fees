@@ -7,6 +7,7 @@ use Bookster\Services\BookingMetasService;
 use Bookster_Discounts_Fees\Features\Utils\SingletonTrait;
 use Bookster\Services\BookingsService;
 use Bookster_Discounts_Fees\Services\DiscountsFeesService;
+use Bookster\Features\Booking\Details;
 
 /**
  * Extend the Booking model
@@ -37,17 +38,17 @@ class ExtendBookingModel {
     }
 
     public function update_coupon_after_booking_updated( $booking ) {
-        $details = json_decode( $booking->attributes['booking_details'], true );
+        $details = Details::from_json( $booking->booking_details );
 
         $old_coupons = $this->get_existing_coupons( $booking->appointment_id, $booking->customer_id );
 
         $new_coupons        = [];
         $booking_meta_input = [];
 
-        if ( ! empty( $details['adjustment']['items'] ) ) {
-            foreach ( $details['adjustment']['items'] as $item ) {
-                if ( 'coupon' === $item['meta']['code'] ) {
-                    $title                                 = $item['title'];
+        if ( ! empty( $details->adjustment->items ) ) {
+            foreach ( $details->adjustment->items as $item ) {
+                if ( 'coupon' === $item->meta['code'] ) {
+                    $title                                 = $item->title;
                     $new_coupons[]                         = $title;
                     $booking_meta_input[ "coupon_$title" ] = true;
                 }

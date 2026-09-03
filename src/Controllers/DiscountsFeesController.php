@@ -54,12 +54,24 @@ class DiscountsFeesController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
-            '/settings/discounts-fees/coupon-usage',
+            '/discounts-fees/coupon-usage',
             [
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_get_coupon_usage_by_user' ],
                     'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/settings/discounts-fees/global-settings',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_global_settings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
                 ],
             ]
         );
@@ -90,7 +102,7 @@ class DiscountsFeesController extends BaseRestController {
         );
     }
 
-    public function get_all_discounts() {
+    public function get_discount_settings() {
         $discounts = $this->discounts_fees_service->get_settings();
         return $discounts;
     }
@@ -98,24 +110,25 @@ class DiscountsFeesController extends BaseRestController {
     public function post_discount( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         $this->discounts_fees_service->insert( $args );
-        return $this->get_all_discounts();
+        return $this->get_discount_settings();
     }
 
     public function patch_discount( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         $this->discounts_fees_service->update( $request->get_param( 'discount_id' ), $args );
-        return $this->get_all_discounts();
+        return $this->get_discount_settings();
     }
 
     public function patch_discounts( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
+
         $this->discounts_fees_service->patch_settings( $args );
-        return $this->get_all_discounts();
+        return $this->get_discount_settings();
     }
 
     public function delete_discount( \WP_REST_Request $request ) {
         $this->discounts_fees_service->delete( $request->get_param( 'discount_id' ) );
-        return $this->get_all_discounts();
+        return $this->get_discount_settings();
     }
 
     public function delete_discounts_bulk( \WP_REST_Request $request ) {
@@ -135,7 +148,7 @@ class DiscountsFeesController extends BaseRestController {
         $pricings['pricing'] = array_values( $pricings['pricing'] );
 
         $this->discounts_fees_service->patch_settings( $pricings );
-        return $this->get_all_discounts();
+        return $this->get_discount_settings();
     }
 
     /**
@@ -155,6 +168,22 @@ class DiscountsFeesController extends BaseRestController {
 
         $usage_counts = $this->discounts_fees_service->get_coupon_usage_by_user( $coupon_codes, $user_email );
         return [ 'usage_counts' => $usage_counts ];
+    }
+
+    public function patch_global_settings( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        foreach ( $args as $key => $value ) {
+            if ( ! in_array( $key, [ 'show_coupons' ], true ) ) {
+                unset( $args[ $key ] );
+            }
+        }
+
+        $this->discounts_fees_service->patch_settings( $args );
+        return $this->get_discount_settings();
+    }
+
+    public function exec_patch_global_settings( $request ) {
+        return $this->exec_write( [ $this, 'patch_global_settings' ], $request );
     }
 
     public function exec_post_discount( $request ) {

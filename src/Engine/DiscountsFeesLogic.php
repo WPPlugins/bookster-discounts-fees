@@ -82,7 +82,10 @@ class DiscountsFeesLogic {
                     $pricing['coupon_code'],
                     new Formula( $pricing['formula'], $pricing['operand'] * -1 ),
                     Decimal::zero(),
-                    [ 'code' => 'coupon' ]
+                    [
+                        'code' => 'coupon',
+                        'data' => [ 'pricing_id' => $pricing['pricing_id'] ],
+                    ]
                 );
             },
             $pricings

@@ -26,14 +26,24 @@ class DiscountsFeesService extends BaseService {
         $this->customers_service = CustomersService::get_instance();
     }
 
-    public function patch_settings( $settings ) {
-        update_option( self::SETTINGS_DISCOUNTS_FEES_OPTION, $settings );
+    public function patch_settings( array $settings ) {
+        $current = $this->get_settings();
+        return update_option( self::SETTINGS_DISCOUNTS_FEES_OPTION, array_merge( $current, $settings ) );
     }
 
     public function get_settings() {
-        $settings = get_option( self::SETTINGS_DISCOUNTS_FEES_OPTION, [ 'pricing' => [] ] );
+        $settings = get_option(
+            self::SETTINGS_DISCOUNTS_FEES_OPTION,
+            []
+        );
 
-        return $settings;
+        return array_merge(
+            [
+                'pricing'      => [],
+                'show_coupons' => false,
+            ],
+            $settings
+        );
     }
 
     /**
@@ -87,7 +97,7 @@ class DiscountsFeesService extends BaseService {
         return false;
     }
 
-    public function find_by_id( $pricing_id ) {
+    public function find_by_id( string $pricing_id ) {
         $pricings = $this->get_settings();
         $found    = null;
         foreach ( $pricings['pricing'] as $p ) {
@@ -102,7 +112,7 @@ class DiscountsFeesService extends BaseService {
         return $found;
     }
 
-    public function insert( $attributes ) {
+    public function insert( array $attributes ) {
         $pricings                  = $this->get_settings();
         $pricing_id                = RandomUtils::gen_unique_id();
         $attributes['pricing_id']  = $pricing_id;
@@ -115,12 +125,14 @@ class DiscountsFeesService extends BaseService {
     }
 
     public function update( string $pricing_id, array $data ) {
+        unset( $data['pricing_id'] );
+        unset( $data['usage_count'] );
+
         $pricings = $this->get_settings();
         foreach ( $pricings['pricing'] as $key => $pricing ) {
             if ( $pricing['pricing_id'] === $pricing_id ) {
-                $data['pricing_id']          = $pricing_id;
-                $data['usage_count']         = $pricing['usage_count'];
-                $pricings['pricing'][ $key ] = $data;
+                $updated_pricing             = array_merge( $pricing, $data );
+                $pricings['pricing'][ $key ] = $updated_pricing;
             }
         }
         $success = $this->patch_settings( $pricings );
