@@ -33,6 +33,7 @@ class Enqueue {
         add_filter( 'bookster_scripts_module_dependencies', [ $this, 'add_discounts_fees_module_deps' ], 10, 1 );
         add_action( 'bookster_after_enqueue_script', [ $this, 'add_discounts_fees_module' ], 10, 0 );
         add_action( 'bookster_after_enqueue_style', [ $this, 'add_discounts_fees_style' ], 10, 0 );
+        add_action( 'bookster_after_localize_meta', [ $this, 'add_inline_translations' ], 10, 0 );
     }
 
     public function register_all_scripts() {
@@ -41,10 +42,16 @@ class Enqueue {
         $deps = [ ScriptName::ES_MODULE_LIBS ];
 
         wp_register_script_module( self::FRONTEND_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/frontend.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION );
-        wp_set_script_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        // wp_set_script_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        if ( function_exists( 'wp_set_script_module_translations' ) ) {
+            wp_set_script_module_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        }
 
         wp_register_script_module( self::ADMIN_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/admin.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION );
-        wp_set_script_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        // wp_set_script_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        if ( function_exists( 'wp_set_script_module_translations' ) ) {
+            wp_set_script_module_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
+        }
     }
 
     public function add_discounts_fees_module_deps( array $deps ) {
@@ -66,6 +73,12 @@ class Enqueue {
 
     public function add_discounts_fees_style() {
         wp_enqueue_style( self::STYLE_DISCOUNTS_FEES );
+    }
+
+    public function add_inline_translations() {
+        if ( method_exists( $this->enqueue_logic, 'add_inline_script_translations' ) ) {
+            $this->enqueue_logic->add_inline_script_translations( 'bookster-discounts-fees' );
+        }
     }
 
     /**

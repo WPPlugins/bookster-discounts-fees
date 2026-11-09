@@ -7,13 +7,19 @@ use Bookster\Services\BookingMetasService;
 use Bookster_Discounts_Fees\Features\Utils\SingletonTrait;
 use Bookster\Services\BookingsService;
 use Bookster_Discounts_Fees\Services\DiscountsFeesService;
-use Bookster\Features\Booking\Details;
+use Bookster_Discounts_Fees\Features\CouponLimits;
 
 /**
  * Extend the Booking model
  */
 class ExtendBookingModel {
     use SingletonTrait;
+
+    /**
+     * This booking's metas: by booking_id, or customer rows saved without one on (appointment_id, customer_id).
+     * Guests share customer_id 0 within an appointment, so only booking_id tells them apart.
+     */
+    private const OWN_METAS = '( booking_id = %d OR ( booking_id IS NULL AND customer_id <> 0 AND appointment_id = %d AND customer_id = %d ) )';
 
     /** @var BookingsService */
     private $bookings_service;
@@ -38,52 +44,54 @@ class ExtendBookingModel {
     }
 
     public function update_coupon_after_booking_updated( $booking ) {
-        $details = Details::from_json( $booking->booking_details );
-
-        $old_coupons = $this->get_existing_coupons( $booking->appointment_id, $booking->customer_id );
+        $old_coupons = $this->get_existing_coupons( $booking );
 
         $new_coupons        = [];
         $booking_meta_input = [];
-
-        if ( ! empty( $details->adjustment->items ) ) {
-            foreach ( $details->adjustment->items as $item ) {
-                if ( 'coupon' === $item->meta['code'] ) {
-                    $title                                 = $item->title;
-                    $new_coupons[]                         = $title;
-                    $booking_meta_input[ "coupon_$title" ] = true;
-                }
-            }
+        foreach ( $this->get_coupon_codes( $booking->booking_details ) as $title ) {
+            $new_coupons[]                         = $title;
+            $booking_meta_input[ "coupon_$title" ] = true;
         }
 
-        $this->delete_all_coupon_metas( $booking->appointment_id, $booking->customer_id );
+        $this->delete_all_coupon_metas( $booking );
 
         if ( ! empty( $booking_meta_input ) ) {
-            $this->booking_metas_service->upsert_multiple( $booking->appointment_id, $booking->customer_id, $booking_meta_input );
+            $this->booking_metas_service->upsert_multiple_by_booking_id( $booking->booking_id, $booking->appointment_id, $booking->customer_id, $booking_meta_input );
         }
 
         $this->update_coupon_usage_counts( $old_coupons, $new_coupons );
     }
 
     /**
+     * Coupon codes in stored booking details. Reads the raw array: rows written outside the
+     * booking form may hold empty or partial details.
+     *
+     * @param mixed $booking_details
+     * @return string[]
+     */
+    private function get_coupon_codes( $booking_details ) {
+        return CouponLimits::codes( $booking_details );
+    }
+
+    /**
      * Get existing coupons from booking meta
      *
-     * @param int $appointment_id
-     * @param int $customer_id
+     * @param BookingModel $booking
      * @return array
      */
-    private function get_existing_coupons( $appointment_id, $customer_id ) {
+    private function get_existing_coupons( $booking ) {
         global $wpdb;
         $table        = BookingMetaModel::get_tablename();
         $like_pattern = $wpdb->esc_like( 'coupon_' ) . '%';
 
         $sql = $wpdb->prepare(
-            "SELECT meta_key 
-            FROM $table 
-            WHERE appointment_id = %d 
-            AND customer_id = %d 
-            AND meta_key LIKE %s",
-            $appointment_id,
-            $customer_id,
+            "SELECT meta_key
+            FROM $table
+            WHERE " . self::OWN_METAS . '
+            AND meta_key LIKE %s',
+            $booking->booking_id,
+            $booking->appointment_id,
+            (int) $booking->customer_id,
             $like_pattern
         );
 
@@ -117,18 +125,21 @@ class ExtendBookingModel {
         }
     }
 
-    private function delete_all_coupon_metas( $appointment_id, $customer_id ): bool {
+    /**
+     * @param BookingModel $booking
+     */
+    private function delete_all_coupon_metas( $booking ): bool {
         global $wpdb;
         $table        = BookingMetaModel::get_tablename();
         $like_pattern = $wpdb->esc_like( 'coupon_' ) . '%';
 
         $sql = $wpdb->prepare(
             "DELETE FROM $table
-            WHERE appointment_id = %d
-            AND customer_id = %d
-            AND meta_key LIKE %s",
-            $appointment_id,
-            $customer_id,
+            WHERE " . self::OWN_METAS . '
+            AND meta_key LIKE %s',
+            $booking->booking_id,
+            $booking->appointment_id,
+            (int) $booking->customer_id,
             $like_pattern
         );
 

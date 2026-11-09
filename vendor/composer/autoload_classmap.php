@@ -6,5 +6,17 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'Bookster_Discounts_Fees\\Controllers\\DiscountsFeesController' => $baseDir . '/src/Controllers/DiscountsFeesController.php',
+    'Bookster_Discounts_Fees\\Engine\\ActDeact' => $baseDir . '/src/Engine/ActDeact.php',
+    'Bookster_Discounts_Fees\\Engine\\DiscountsFeesLogic' => $baseDir . '/src/Engine/DiscountsFeesLogic.php',
+    'Bookster_Discounts_Fees\\Engine\\DiscountsFeesSettings' => $baseDir . '/src/Engine/DiscountsFeesSettings.php',
+    'Bookster_Discounts_Fees\\Engine\\Enqueue' => $baseDir . '/src/Engine/Enqueue.php',
+    'Bookster_Discounts_Fees\\Engine\\ExtendBookingModel' => $baseDir . '/src/Engine/ExtendBookingModel.php',
+    'Bookster_Discounts_Fees\\Engine\\RestAPI' => $baseDir . '/src/Engine/RestAPI.php',
+    'Bookster_Discounts_Fees\\Features\\CouponConditions' => $baseDir . '/src/Features/CouponConditions.php',
+    'Bookster_Discounts_Fees\\Features\\CouponLimits' => $baseDir . '/src/Features/CouponLimits.php',
+    'Bookster_Discounts_Fees\\Features\\Utils\\SingletonTrait' => $baseDir . '/src/Features/Utils/SingletonTrait.php',
+    'Bookster_Discounts_Fees\\Initialize' => $baseDir . '/src/Initialize.php',
+    'Bookster_Discounts_Fees\\Services\\DiscountsFeesService' => $baseDir . '/src/Services/DiscountsFeesService.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
 );

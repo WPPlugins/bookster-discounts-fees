@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit1cd9d8314a4fad4cf9feeddccd3a3635
+class ComposerStaticInit6ff3b93127ec625967683af18796d9bb
 {
     public static $prefixLengthsPsr4 = array (
         'B' => 
@@ -21,15 +21,27 @@ class ComposerStaticInit1cd9d8314a4fad4cf9feeddccd3a3635
     );
 
     public static $classMap = array (
+        'Bookster_Discounts_Fees\\Controllers\\DiscountsFeesController' => __DIR__ . '/../..' . '/src/Controllers/DiscountsFeesController.php',
+        'Bookster_Discounts_Fees\\Engine\\ActDeact' => __DIR__ . '/../..' . '/src/Engine/ActDeact.php',
+        'Bookster_Discounts_Fees\\Engine\\DiscountsFeesLogic' => __DIR__ . '/../..' . '/src/Engine/DiscountsFeesLogic.php',
+        'Bookster_Discounts_Fees\\Engine\\DiscountsFeesSettings' => __DIR__ . '/../..' . '/src/Engine/DiscountsFeesSettings.php',
+        'Bookster_Discounts_Fees\\Engine\\Enqueue' => __DIR__ . '/../..' . '/src/Engine/Enqueue.php',
+        'Bookster_Discounts_Fees\\Engine\\ExtendBookingModel' => __DIR__ . '/../..' . '/src/Engine/ExtendBookingModel.php',
+        'Bookster_Discounts_Fees\\Engine\\RestAPI' => __DIR__ . '/../..' . '/src/Engine/RestAPI.php',
+        'Bookster_Discounts_Fees\\Features\\CouponConditions' => __DIR__ . '/../..' . '/src/Features/CouponConditions.php',
+        'Bookster_Discounts_Fees\\Features\\CouponLimits' => __DIR__ . '/../..' . '/src/Features/CouponLimits.php',
+        'Bookster_Discounts_Fees\\Features\\Utils\\SingletonTrait' => __DIR__ . '/../..' . '/src/Features/Utils/SingletonTrait.php',
+        'Bookster_Discounts_Fees\\Initialize' => __DIR__ . '/../..' . '/src/Initialize.php',
+        'Bookster_Discounts_Fees\\Services\\DiscountsFeesService' => __DIR__ . '/../..' . '/src/Services/DiscountsFeesService.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit1cd9d8314a4fad4cf9feeddccd3a3635::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit1cd9d8314a4fad4cf9feeddccd3a3635::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit1cd9d8314a4fad4cf9feeddccd3a3635::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6ff3b93127ec625967683af18796d9bb::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6ff3b93127ec625967683af18796d9bb::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit6ff3b93127ec625967683af18796d9bb::$classMap;
 
         }, null, ClassLoader::class);
     }

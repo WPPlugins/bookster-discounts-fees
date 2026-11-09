@@ -1,0 +1,449 @@
+# Copyright (C) 2026 WPBookster
+# This file is distributed under the same license as the Bookster Discounts and Fees plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookster Discounts and Fees 3.3.rc4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster-"
+"discounts-fees\n"
+"POT-Creation-Date: 2026-10-30T09:43:44+00:00\n"
+"PO-Revision-Date: 2026-09-25 07:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: Français\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Domain: bookster-discounts-fees\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Loco-Version: 2.8.8; wp-7.0.2; php-8.1.34\n"
+
+#. Plugin Name of the plugin
+#: bookster-discounts-fees.php
+msgid "Bookster Discounts and Fees"
+msgstr "Réductions et frais Bookster"
+
+#. Plugin URI of the plugin
+#: bookster-discounts-fees.php
+msgid "https://wpbookster.com/"
+msgstr "https://wpbookster.com/"
+
+#. Description of the plugin
+#: bookster-discounts-fees.php
+msgid ""
+"Official Bookster Discounts and Fees addon - Add discount and fees to your "
+"Bookings."
+msgstr ""
+"Module complémentaire « Réductions et frais officiels Bookster » : ajoutez "
+"des réductions et des frais à vos réservations."
+
+#. Author of the plugin
+#: bookster-discounts-fees.php
+msgid "WPBookster"
+msgstr "WPBookster"
+
+#. Author URI of the plugin
+#: bookster-discounts-fees.php
+msgid "https://wpbookster.com/about"
+msgstr "https://wpbookster.com/about"
+
+#: bookster-discounts-fees.php:74
+msgid ""
+"\"Bookster - Discounts and Fees\" requires Bookster plugin installed and "
+"activated."
+msgstr ""
+"L'extension « Bookster - Réductions et frais » nécessite l'installation et "
+"l'activation du plugin Bookster."
+
+#. translators: %1$s - Bookster Discounts and Fees Version. %2$s - Minimum Supporting Bookster Version
+#: bookster-discounts-fees.php:89
+#, php-format
+msgid ""
+"\"Bookster - Discounts and Fees %1$s\" requires Bookster version %2$s. "
+"Please update Bookster plugin!"
+msgstr ""
+"« Bookster - Réductions et frais %1$s » nécessite la version %2$s de "
+"Bookster. Veuillez mettre à jour le plugin Bookster !"
+
+#. translators: %s - Bookster Version
+#: bookster-discounts-fees.php:112
+#, php-format
+msgid ""
+"\"Bookster %s\" requires new addon version. Please update Bookster Discounts "
+"and Fees!"
+msgstr ""
+"« Bookster %s » nécessite une nouvelle version de l'extension. Veuillez "
+"mettre à jour Bookster Discounts and Fees !"
+
+#: src/Engine/DiscountsFeesLogic.php:154
+msgid "Sorry. Invalid datetime format!"
+msgstr "Désolé. Format de date et d'heure non valide !"
+
+#. translators: %s is the coupon code
+#: src/Engine/DiscountsFeesLogic.php:249
+#, php-format
+msgid "Coupon \"%s\" has reached its total usage limit."
+msgstr "Le bon de réduction « %s » a atteint sa limite d'utilisation totale."
+
+#. translators: %s is the coupon code
+#: src/Engine/DiscountsFeesLogic.php:263
+#, php-format
+msgid "You have reached the usage limit for coupon \"%s\"."
+msgstr "Vous avez atteint la limite d'utilisation du bon de réduction « %s »."
+
+#: src/Engine/DiscountsFeesSettings.php:41
+msgid "Settings"
+msgstr "Paramètres"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Name is required"
+msgstr "Le nom est obligatoire"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon code must be at least 3 characters"
+msgstr "Le code promotionnel doit comporter au moins 3 caractères"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon code must be at most 20 characters"
+msgstr "Le code promo ne doit pas dépasser 20 caractères"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Operand must be greater than zero"
+msgstr "L'opérande doit être supérieur à zéro"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon code already exists"
+msgstr "Ce code promo existe déjà"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "End time is required when start time is set"
+msgstr "L'heure de fin est obligatoire lorsque l'heure de début est définie"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Start time is required when end time is set"
+msgstr "L'heure de début est obligatoire lorsque l'heure de fin est définie"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "End time must be after start time"
+msgstr "L'heure de fin doit être postérieure à l'heure de début"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon code is required"
+msgstr "Un code promo est obligatoire"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon not found"
+msgstr "Coupon introuvable"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon already applied"
+msgstr "Le bon de réduction a déjà été appliqué"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add Coupon"
+msgstr "Ajouter un bon de réduction"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon Code"
+msgstr "Code promo"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Enter coupon code"
+msgstr "Saisissez le code promotionnel"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Cancel"
+msgstr "Annuler"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add"
+msgstr "Ajouter"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount Settings has been Saved Successfully!"
+msgstr "Les paramètres de remise ont été enregistrés avec succès !"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount has been Deleted Successfully!"
+msgstr "La réduction a été supprimée avec succès !"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Advanced Settings"
+msgstr "Paramètres avancés"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Show active coupons in booking form"
+msgstr ""
+"Afficher les bons de réduction actifs dans le formulaire de réservation"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "If disabled, customer needs to enter the Coupon Code manually."
+msgstr ""
+"Si cette option est désactivée, le client doit saisir manuellement le code "
+"promotionnel."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Save"
+msgstr "Enregistrer"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Active"
+msgstr "Actif"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Expired"
+msgstr "Périmé"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Search"
+msgstr "Rechercher"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Scheduled"
+msgstr "Prévu"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "New Discount"
+msgstr "Nouvelle promotion"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "No Repeat Weekdays"
+msgstr "Pas de rediffusion en semaine"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Clear"
+msgstr "Effacer"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Unlimited"
+msgstr "Illimité"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount Name"
+msgstr "Nom de la promotion"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Enter Discount Name"
+msgstr "Saisissez le nom de la réduction"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Coupon code is 3-20 characters long"
+msgstr "Le code promo comporte entre 3 et 20 caractères"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Enter Coupon Code"
+msgstr "Saisir le code promotionnel"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Random"
+msgstr "Au hasard"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Value"
+msgstr "Valeur"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount value"
+msgstr "Montant de la remise"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Total Coupons Code"
+msgstr "Total des codes promotionnels"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Usage Limit Per Customer"
+msgstr "Limite d'utilisation par client"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Range Date"
+msgstr "Date de validité"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Start Time"
+msgstr "Heure de début"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "End Time"
+msgstr "Heure de fin"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Repeat Weekdays"
+msgstr "Répéter en semaine"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Repeat the discount on the selected weekdays."
+msgstr "Appliquez à nouveau la réduction les jours de semaine sélectionnés."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "All"
+msgstr "Tout"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "No %(agents)s found."
+msgstr "Aucune balise %(agents)s n'a été trouvée."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "No %(customer)s found."
+msgstr "Aucune balise %(customer)s n'a été trouvée."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "No %(services)s found"
+msgstr "Aucune balise %(services)s n'a été trouvée"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Service"
+msgstr "Service"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Agent"
+msgstr "Agent"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Customer"
+msgstr "Client"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "This coupon is available for booking."
+msgstr "Ce bon est disponible à la réservation."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Multiple Coupon"
+msgstr "Coupons multiples"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Allow customers to apply another coupon code."
+msgstr "Permettre aux clients d'utiliser un autre code promotionnel."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Add New Discount"
+msgstr "Ajouter une nouvelle réduction"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "General"
+msgstr "Généralités"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Usage Restrictions"
+msgstr "Restrictions d'utilisation"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Delete Discount"
+msgstr "Supprimer la réduction"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid ""
+"This action cannot be undone. This will permanently delete this discount."
+msgstr ""
+"Cette action ne peut pas être annulée. Cela supprimera définitivement cette "
+"réduction."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Confirm Delete"
+msgstr "Confirmer la suppression"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Edit Discount"
+msgstr "Modifier la remise"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Delete Data"
+msgstr "Supprimer les données"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Delete Multiple Discounts"
+msgstr "Supprimer plusieurs remises"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid ""
+"This action cannot be undone. This will permanently delete %s discounts."
+msgstr ""
+"Cette action ne peut pas être annulée. Cela supprimera définitivement les "
+"réductions %s."
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount rows has been Deleted Successfully!"
+msgstr "Les lignes de remise ont été supprimées avec succès !"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discount rows has been Updated Successfully!"
+msgstr "Les lignes de remise ont été mises à jour avec succès !"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Disable"
+msgstr "Désactiver"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Name"
+msgstr "Nom"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "No data"
+msgstr "Aucune donnée"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Price"
+msgstr "Prix"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Status"
+msgstr "Statut"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Inactive"
+msgstr "Inactif"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Selected"
+msgstr "Sélectionné"
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Discounts"
+msgstr "Réductions"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Ends:"
+msgstr "Fin :"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Pick a coupon"
+msgstr "Choisissez un bon de réduction"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Enter coupon"
+msgstr "Saisir le code promo"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Add coupon"
+msgstr "Ajouter un bon de réduction"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Enter your coupon code"
+msgstr "Saisissez votre code promo"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "This coupon has reached its usage limit"
+msgstr "Ce bon a atteint sa limite d'utilisation"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "This coupon is already applied"
+msgstr "Ce bon de réduction a déjà été utilisé"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Invalid coupon code"
+msgstr "Code promo non valide"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Apply"
+msgstr "Postuler"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Coupons"
+msgstr "Bons de réduction"
+
+#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+msgid "Coupon"
+msgstr "Bon de réduction"
