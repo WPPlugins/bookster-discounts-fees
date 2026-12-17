@@ -3,6 +3,7 @@ namespace Bookster_Discounts_Fees\Services;
 
 use Bookster\Services\BaseService;
 use Bookster_Discounts_Fees\Features\Utils\SingletonTrait;
+use Bookster_Discounts_Fees\Features\PublicCoupons;
 use Bookster\Features\Utils\RandomUtils;
 use Bookster\Models\BookingMetaModel;
 use Bookster\Services\CustomersService;
@@ -44,6 +45,51 @@ class DiscountsFeesService extends BaseService {
             ],
             $settings
         );
+    }
+
+    /**
+     * The Addons page's count: enabled coupons.
+     *
+     * @param array $coupons The settings' `pricing` list.
+     * @return array{count: int, text: string}
+     */
+    public static function usage( array $coupons ): array {
+        $coupons = array_filter( $coupons, 'is_array' );
+        $count   = count( array_filter( $coupons, static fn( $coupon ) => ! empty( $coupon['enabled'] ) ) );
+        if ( ! $count ) {
+            $text = $coupons ? __( 'No active coupon', 'bookster-discounts-fees' ) : __( 'No coupon yet', 'bookster-discounts-fees' );
+        } else {
+            /* translators: %d: number of coupons */
+            $text = sprintf( _n( '%d coupon', '%d coupons', $count, 'bookster-discounts-fees' ), $count );
+        }
+        return [
+            'count' => $count,
+            'text'  => $text,
+        ];
+    }
+
+    /** @return array{pricing: array[], show_coupons: bool} See `PublicCoupons::settings`. */
+    public function public_settings(): array {
+        return PublicCoupons::settings( $this->get_settings() );
+    }
+
+    /**
+     * The enabled coupon with this code, or null.
+     *
+     * @param string $code
+     * @param bool   $ignore_case Staff type codes in any case, as the admin form always allowed.
+     */
+    public function find_enabled_by_code( string $code, bool $ignore_case = false ): ?array {
+        foreach ( (array) $this->get_settings()['pricing'] as $pricing ) {
+            if ( ! is_array( $pricing ) || empty( $pricing['enabled'] ) || ! is_string( $pricing['coupon_code'] ?? null ) ) {
+                continue;
+            }
+            $same = $ignore_case ? 0 === strcasecmp( $pricing['coupon_code'], $code ) : $pricing['coupon_code'] === $code;
+            if ( $same ) {
+                return $pricing;
+            }
+        }
+        return null;
     }
 
     /**
@@ -213,5 +259,40 @@ class DiscountsFeesService extends BaseService {
         }
 
         return $usage_counts;
+    }
+
+    /**
+     * @return array<int, array{code: string, formula: string, operand: float, pricing_id: string, allow_multiple: bool}>
+     */
+    public function get_coupons_for_mobile() {
+        $settings = $this->get_settings();
+        $coupons  = [];
+        foreach ( $settings['pricing'] ?? [] as $item ) {
+            if ( ! is_array( $item ) || empty( $item['enabled'] ) ) {
+                continue;
+            }
+            $code    = $item['coupon_code'] ?? null;
+            $formula = $item['formula'] ?? null;
+            if ( ! is_string( $code ) || '' === $code ) {
+                continue;
+            }
+
+            if ( ! in_array( $formula, [ 'fixed', 'rate' ], true ) ) {
+                continue;
+            }
+
+            if ( ! is_numeric( $item['operand'] ?? null ) ) {
+                continue;
+            }
+
+            $coupons[] = [
+                'code'           => $code,
+                'formula'        => $formula,
+                'operand'        => (float) $item['operand'],
+                'pricing_id'     => (string) ( $item['pricing_id'] ?? '' ),
+                'allow_multiple' => ! empty( $item['allow_multiple'] ),
+            ];
+        }//end foreach
+        return $coupons;
     }
 }

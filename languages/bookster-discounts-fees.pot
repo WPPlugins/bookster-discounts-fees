@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Bookster Discounts and Fees plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bookster Discounts and Fees 3.4.0-dev1\n"
+"Project-Id-Version: Bookster Discounts and Fees 3.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster-discounts-fees\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T04:38:42+00:00\n"
+"POT-Creation-Date: 2026-12-11T08:57:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bookster-discounts-fees\n"
@@ -55,25 +55,52 @@ msgstr ""
 msgid "\"Bookster %s\" requires new addon version. Please update Bookster Discounts and Fees!"
 msgstr ""
 
-#: src/Engine/DiscountsFeesLogic.php:154
+#: src/Controllers/DiscountsFeesController.php:217
+#: src/Controllers/DiscountsFeesController.php:230
+#: src/Engine/DiscountsFeesLogic.php:144
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
+msgid "Invalid coupon code"
+msgstr ""
+
+#: src/Engine/DiscountsFeesLogic.php:171
 msgid "Sorry. Invalid datetime format!"
 msgstr ""
 
 #. translators: %s is the coupon code
-#: src/Engine/DiscountsFeesLogic.php:249
+#: src/Engine/DiscountsFeesLogic.php:267
 #, php-format
 msgid "Coupon \"%s\" has reached its total usage limit."
 msgstr ""
 
 #. translators: %s is the coupon code
-#: src/Engine/DiscountsFeesLogic.php:263
+#: src/Engine/DiscountsFeesLogic.php:281
 #, php-format
 msgid "You have reached the usage limit for coupon \"%s\"."
 msgstr ""
 
-#: src/Engine/DiscountsFeesSettings.php:41
+#: src/Engine/DiscountsFeesSettings.php:49
 msgid "Settings"
 msgstr ""
+
+#: src/Features/CouponCheckThrottle.php:38
+msgid "Too many coupon checks. Please wait a few minutes and try again."
+msgstr ""
+
+#: src/Services/DiscountsFeesService.php:60
+msgid "No active coupon"
+msgstr ""
+
+#: src/Services/DiscountsFeesService.php:60
+msgid "No coupon yet"
+msgstr ""
+
+#. translators: %d: number of coupons
+#: src/Services/DiscountsFeesService.php:63
+#, php-format
+msgid "%d coupon"
+msgid_plural "%d coupons"
+msgstr[0] ""
+msgstr[1] ""
 
 #: assets/dist/discounts-fees/admin.js:1
 msgid "Name is required"
@@ -124,6 +151,7 @@ msgid "Add Coupon"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Coupon Code"
 msgstr ""
 
@@ -132,6 +160,7 @@ msgid "Enter coupon code"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Cancel"
 msgstr ""
 
@@ -160,14 +189,17 @@ msgid "If disabled, customer needs to enter the Coupon Code manually."
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Save"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Active"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Expired"
 msgstr ""
 
@@ -176,19 +208,12 @@ msgid "Search"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Scheduled"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
 msgid "New Discount"
-msgstr ""
-
-#: assets/dist/discounts-fees/admin.js:1
-msgid "No Repeat Weekdays"
-msgstr ""
-
-#: assets/dist/discounts-fees/admin.js:1
-msgid "Clear"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
@@ -236,6 +261,7 @@ msgid "Usage Limit Per Customer"
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Range Date"
 msgstr ""
 
@@ -256,6 +282,15 @@ msgid "Repeat the discount on the selected weekdays."
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
+msgid "No Repeat Weekdays"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+msgid "Clear"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "All"
 msgstr ""
 
@@ -268,154 +303,164 @@ msgid "No %(customer)s found."
 msgstr ""
 
 #: assets/dist/discounts-fees/admin.js:1
-msgid "No %(services)s found"
-msgstr ""
-
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Service"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#. translators: %(services)s: what the site calls services
+#: assets/dist/discounts-fees/admin.js:3
+msgid "No %(services)s found"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Agent"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Customer"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "This coupon is available for booking."
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Multiple Coupon"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Allow customers to apply another coupon code."
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Add New Discount"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "General"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Usage Restrictions"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Delete Discount"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "This action cannot be undone. This will permanently delete this discount."
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Confirm Delete"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Edit Discount"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Delete Data"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Delete Multiple Discounts"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 #, js-format
 msgid "This action cannot be undone. This will permanently delete %s discounts."
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Discount rows has been Deleted Successfully!"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Discount rows has been Updated Successfully!"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Disable"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Name"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
-msgid "No data"
+#: assets/dist/discounts-fees/admin.js:3
+msgid "All services"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
+msgid "All agents"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:3
+msgid "Any date"
+msgstr ""
+
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Price"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Status"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Inactive"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Selected"
 msgstr ""
 
-#: assets/dist/discounts-fees/admin.js:1
+#: assets/dist/discounts-fees/admin.js:3
 msgid "Discounts"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/admin.js:3
+msgid "Coupon codes and discounts on bookings."
+msgstr ""
+
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Ends:"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Pick a coupon"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Enter coupon"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Add coupon"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Enter your coupon code"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
-msgid "This coupon has reached its usage limit"
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
+msgid "This coupon can't be combined with other coupons"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "This coupon is already applied"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
-msgid "Invalid coupon code"
-msgstr ""
-
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Apply"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Coupons"
 msgstr ""
 
-#: assets/dist/discounts-fees/extendsCoupon-Dntbo9a0.js:1
+#: assets/dist/discounts-fees/extendsCoupon-BcZ9HmD_.js:1
 msgid "Coupon"
 msgstr ""

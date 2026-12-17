@@ -10,7 +10,7 @@
  * Plugin Name:         Bookster Discounts and Fees
  * Plugin URI:          https://wpbookster.com/
  * Description:         Official Bookster Discounts and Fees addon - Add discount and fees to your Bookings.
- * Version:             3.4.0
+ * Version:             3.5.0
  * Requires at least:   6.7
  * Requires PHP:        7.4
  * Author:              WPBookster
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     die( 'We\'re sorry, but you can not directly access this file.' );
 }
 
-define( 'BOOKSTER_DISCOUNTS_FEES_VERSION', '3.4.0' );
+define( 'BOOKSTER_DISCOUNTS_FEES_VERSION', '3.5.0' );
 
 define( 'BOOKSTER_DISCOUNTS_FEES_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH', plugin_dir_path( BOOKSTER_DISCOUNTS_FEES_PLUGIN_FILE ) );
@@ -36,12 +36,12 @@ add_action(
     }
 );
 
-function bookster_discounts_fees_activate( bool $network_wide ) {
+function bookster_discounts_fees_activate( $network_wide ) {
     if ( class_exists( '\Bookster_Discounts_Fees\Engine\ActDeact' ) ) {
         \Bookster_Discounts_Fees\Engine\ActDeact::activate( $network_wide );
     }
 }
-function bookster_discounts_fees_deactivate( bool $network_wide ) {
+function bookster_discounts_fees_deactivate( $network_wide ) {
     if ( class_exists( '\Bookster_Discounts_Fees\Engine\ActDeact' ) ) {
         \Bookster_Discounts_Fees\Engine\ActDeact::deactivate( $network_wide );
     }
@@ -62,7 +62,7 @@ if ( ! wp_installing() ) {
         function () {
             /** Require Dependencies: (min.any < ver < max.any) => OK */
             $max_bookster_version = '4.0';
-            $min_bookster_version = '3.4';
+            $min_bookster_version = '3.5';
 
             if ( ! defined( 'BOOKSTER_VERSION' ) ) {
                 add_action(
@@ -124,6 +124,10 @@ if ( ! wp_installing() ) {
 
                 return;
             }//end if
+
+            if ( class_exists( '\Bookster\Features\Addons\AddonGate' ) && ! \Bookster\Features\Addons\AddonGate::allows( 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_VERSION, 2 ) ) {
+                return;
+            }
 
             // Make sure Bookster classes loaded.
             if ( class_exists( '\Bookster\Initialize' ) ) {

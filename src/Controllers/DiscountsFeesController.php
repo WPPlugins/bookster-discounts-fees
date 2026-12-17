@@ -2,7 +2,12 @@
 namespace Bookster_Discounts_Fees\Controllers;
 
 use Bookster\Controllers\BaseRestController;
+use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Errors\InvalidArgumentException;
+use Bookster_Discounts_Fees\Engine\DiscountsFeesLogic;
+use Bookster_Discounts_Fees\Features\CouponCheckThrottle;
+use Bookster_Discounts_Fees\Features\PublicCoupons;
 use Bookster_Discounts_Fees\Features\Utils\SingletonTrait;
 use Bookster_Discounts_Fees\Services\DiscountsFeesService;
 
@@ -60,6 +65,31 @@ class DiscountsFeesController extends BaseRestController {
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_get_coupon_usage_by_user' ],
                     'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/discounts-fees/coupons/check',
+            [
+                [
+                    'methods'             => \WP_REST_Server::CREATABLE,
+                    'callback'            => [ $this, 'exec_check_coupon' ],
+                    'permission_callback' => '__return_true',
+                    'args'                => [
+                        'code'           => [
+                            'type'     => 'string',
+                            'required' => true,
+                        ],
+                        'service_id'     => [ 'type' => 'integer' ],
+                        'agent_ids'      => [
+                            'type'  => 'array',
+                            'items' => [ 'type' => 'integer' ],
+                        ],
+                        'datetime_start' => [ 'type' => 'string' ],
+                        'email'          => [ 'type' => 'string' ],
+                    ],
                 ],
             ]
         );
@@ -168,6 +198,56 @@ class DiscountsFeesController extends BaseRestController {
 
         $usage_counts = $this->discounts_fees_service->get_coupon_usage_by_user( $coupon_codes, $user_email );
         return [ 'usage_counts' => $usage_counts ];
+    }
+
+    /**
+     * A typed code, checked as the booking would be. Staff editing a booking (no booking posted) may add
+     * any enabled coupon, as managers do from their own data; a booking form's check is counted per IP.
+     *
+     * @param \WP_REST_Request $request
+     * @return array|\WP_Error `coupon` in the public shape.
+     */
+    public function check_coupon( \WP_REST_Request $request ) {
+        $code = trim( (string) $request->get_param( 'code' ) );
+
+        $is_staff = array_filter( Caps::STAFF_CAPS, 'current_user_can' );
+        if ( $is_staff && null === $request->get_param( 'service_id' ) ) {
+            $pricing = '' === $code ? null : $this->discounts_fees_service->find_enabled_by_code( $code, true );
+            if ( null === $pricing ) {
+                throw new InvalidArgumentException( __( 'Invalid coupon code', 'bookster-discounts-fees' ) );
+            }
+            return [ 'coupon' => PublicCoupons::coupon( $pricing ) ];
+        }
+
+        $refused = CouponCheckThrottle::count_check();
+        if ( null !== $refused ) {
+            return $refused;
+        }
+
+        $datetime_start = (string) $request->get_param( 'datetime_start' );
+        $service_id     = (int) $request->get_param( 'service_id' );
+        if ( '' === $code || $service_id <= 0 || false === \DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $datetime_start ) ) {
+            throw new InvalidArgumentException( __( 'Invalid coupon code', 'bookster-discounts-fees' ) );
+        }
+
+        // No posted customer id: a visitor could name anyone's. A logged-in customer is found by their account.
+        $booking_input = [
+            'apptInput'    => [
+                'service_id'     => $service_id,
+                'agent_ids'      => array_map( 'intval', (array) $request->get_param( 'agent_ids' ) ),
+                'datetime_start' => $datetime_start,
+            ],
+            'contactInput' => [
+                'isGuest' => ! is_user_logged_in(),
+                'values'  => [ 'email' => (string) $request->get_param( 'email' ) ],
+            ],
+        ];
+        $pricing       = DiscountsFeesLogic::get_instance()->check_coupon( $code, $booking_input );
+        return [ 'coupon' => PublicCoupons::coupon( $pricing ) ];
+    }
+
+    public function exec_check_coupon( $request ) {
+        return $this->exec_read( [ $this, 'check_coupon' ], $request );
     }
 
     public function patch_global_settings( \WP_REST_Request $request ) {

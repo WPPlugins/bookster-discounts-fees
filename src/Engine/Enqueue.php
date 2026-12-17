@@ -42,13 +42,11 @@ class Enqueue {
         $deps = [ ScriptName::ES_MODULE_LIBS ];
 
         wp_register_script_module( self::FRONTEND_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/frontend.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION );
-        // wp_set_script_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
         if ( function_exists( 'wp_set_script_module_translations' ) ) {
             wp_set_script_module_translations( self::FRONTEND_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
         }
 
         wp_register_script_module( self::ADMIN_SCRIPT, BOOKSTER_DISCOUNTS_FEES_PLUGIN_URL . 'assets/dist/discounts-fees/admin.js', $deps, BOOKSTER_DISCOUNTS_FEES_VERSION );
-        // wp_set_script_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
         if ( function_exists( 'wp_set_script_module_translations' ) ) {
             wp_set_script_module_translations( self::ADMIN_SCRIPT, 'bookster-discounts-fees', BOOKSTER_DISCOUNTS_FEES_PLUGIN_PATH . 'languages' );
         }

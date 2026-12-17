@@ -33,7 +33,7 @@ class ActDeact {
      *
      * @param bool $network_wide True if active in a multiste, false if classic site.
      */
-    public static function activate( bool $network_wide ) {
+    public static function activate( $network_wide ) {
         if ( function_exists( 'is_multisite' ) && is_multisite() ) {
             if ( $network_wide ) {
                 // Get all blog ids
@@ -61,7 +61,7 @@ class ActDeact {
      * WPMU is disabled or plugin is
      * deactivated on an individual blog.
      */
-    public static function deactivate( bool $network_wide ) {
+    public static function deactivate( $network_wide ) {
         if ( function_exists( 'is_multisite' ) && is_multisite() ) {
             if ( $network_wide ) {
                 // Get all blog ids

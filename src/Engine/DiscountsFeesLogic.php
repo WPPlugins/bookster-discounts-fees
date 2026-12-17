@@ -130,6 +130,23 @@ class DiscountsFeesLogic {
         return $blueprint;
     }
 
+    /**
+     * The coupon a typed code applies to this booking, by the checks a single booking runs when saved.
+     * A series or bundle is checked by its first booking only; the save still counts every part.
+     *
+     * @param string $code
+     * @param array  $booking_input `apptInput` and `contactInput`, as a booking request carries them.
+     * @throws InvalidArgumentException When the code is unknown, disabled, out of its conditions or out of uses.
+     */
+    public function check_coupon( string $code, array $booking_input ): array {
+        $pricing = $this->discounts_fees_service->find_enabled_by_code( $code );
+        if ( null === $pricing || ! $this->available_conditions( $pricing['conditions'] ?? [], $booking_input ) ) {
+            throw new InvalidArgumentException( __( 'Invalid coupon code', 'bookster-discounts-fees' ) );
+        }
+        $this->require_coupon_usage_left( $pricing, $this->coupon_user_email( $booking_input ), 1 );
+        return $pricing;
+    }
+
     public function add_payload_allowed_keys_coupons( $allowed_keys ) {
         $pricing_settings = $this->discounts_fees_service->get_settings();
         $coupon_codes     = array_map(
@@ -198,7 +215,8 @@ class DiscountsFeesLogic {
             return null;
         }
         $customer_id = $contact_input['values']['customer_id'] ?? null;
-        if ( ! $customer_id ) {
+        // A visitor has no email, and an empty one would match a customer saved without one.
+        if ( ! $customer_id && is_user_logged_in() ) {
             $customer = $this->customers_service->find_one_with_info( [ 'email' => wp_get_current_user()->user_email ] );
             if ( null !== $customer ) {
                 $customer_id = $customer->attributes['customer_id'];

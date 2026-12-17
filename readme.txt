@@ -3,9 +3,9 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: dynamic fees, discounts, coupons, commerce, service
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.0
+Stable tag: 3.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -114,6 +114,9 @@ No problem, feel free to [contact us](https://wpbookster.com/support).
 9. Enable coupon eligibility based on locations or agents
 
 == Changelog ==
+
+= Dec 17, 2026 - Version 3.5.0 =
+- Improved: Work with Bookster Core 3.5.0
 
 = Nov 9, 2026 - Version 3.4.0 =
 - Fix: Coupon limits count every booking of a request, and a logged-in customer by their own email
